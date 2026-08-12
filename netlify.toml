@@ -1,0 +1,14 @@
+# TanStack Start builds through Nitro, which does NOT emit `dist/client`.
+# With the netlify preset the static assets land in `dist/` and the SSR handler
+# in `.netlify/functions-internal/`, which Netlify picks up automatically.
+# Settings here override whatever is configured in the Netlify UI.
+
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 needs Node >= 20.19; pin so the image default can't drift under us.
+  NODE_VERSION = "22"
+  # Nitro defaults to the cloudflare target in this template — force netlify.
+  NITRO_PRESET = "netlify"
